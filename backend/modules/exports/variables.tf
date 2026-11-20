@@ -16,9 +16,11 @@ variable "cognito_identity_pool_id" {
 }
 
 variable "budget_file_job_lambda_arn" {
-  type = string
+  type    = string
+  default = null
 }
 
 variable "budget_file_job_prefix" {
-  type = string
+  type    = string
+  default = null
 }

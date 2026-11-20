@@ -32,12 +32,6 @@ variable "enabled_apis" {
   type        = set(string)
   description = "APIs to deploy (null = all, see modules/backend/variables.tf). Data in DynamoDB/S3 is kept when an API is removed."
   default = [
-    "budget",
-    "chess",
-    "compare_acnh",
-    "event",
-    "linker",
-    "mame_highscore",
     "splitomatic",
   ]
 }

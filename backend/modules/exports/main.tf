@@ -26,13 +26,25 @@ resource "aws_ssm_parameter" "cognito_identity_pool_id" {
 }
 
 resource "aws_ssm_parameter" "budget_file_job_lambda_arn" {
+  count = var.budget_file_job_lambda_arn == null ? 0 : 1
   name = "/aseaman/${var.env}/lambda/budget_file_job_lambda_arn"
   type = "String"
   value = var.budget_file_job_lambda_arn
 }
 
 resource "aws_ssm_parameter" "budget_file_job_prefix" {
+  count = var.budget_file_job_prefix == null ? 0 : 1
   name = "/aseaman/${var.env}/lambda/budget_file_job_prefix"
   type = "String"
   value = var.budget_file_job_prefix
+}
+
+moved {
+  from = aws_ssm_parameter.budget_file_job_lambda_arn
+  to   = aws_ssm_parameter.budget_file_job_lambda_arn[0]
+}
+
+moved {
+  from = aws_ssm_parameter.budget_file_job_prefix
+  to   = aws_ssm_parameter.budget_file_job_prefix[0]
 }

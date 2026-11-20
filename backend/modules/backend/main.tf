@@ -389,6 +389,7 @@ module "chess_api_ws" {
 /**********/
 
 module "budget_file_job" {
+  count       = contains(var.enabled_apis, "budget") ? 1 : 0
   source      = "../s3_lambda_function"
   zip_file    = "../../jobs/packages/budget_file.zip"
   job_name    = "budget_file"
@@ -401,18 +402,19 @@ module "budget_file_job" {
 }
 
 module "budget_file_job_iam_role_policy" {
+  count      = contains(var.enabled_apis, "budget") ? 1 : 0
   source     = "../roles/budget_file_job"
-  role       = module.budget_file_job.job_role_id
+  role       = module.budget_file_job[0].job_role_id
   deploy_env = var.deploy_env
   job_name   = "budget_file"
 }
 
 output "budget_file_job_lambda_arn" {
-  value = module.budget_file_job.lambda_function_arn
+  value = try(module.budget_file_job[0].lambda_function_arn, null)
 }
 
 output "budget_file_job_prefix" {
-  value = module.budget_file_job.prefix
+  value = try(module.budget_file_job[0].prefix, null)
 }
 
 /*********************************/
@@ -516,4 +518,14 @@ moved {
 moved {
   from = module.chess_api_ws
   to   = module.chess_api_ws[0]
+}
+
+moved {
+  from = module.budget_file_job
+  to   = module.budget_file_job[0]
+}
+
+moved {
+  from = module.budget_file_job_iam_role_policy
+  to   = module.budget_file_job_iam_role_policy[0]
 }
