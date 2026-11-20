@@ -61,6 +61,7 @@ module "backend" {
   api_url               = var.api_url
   cognito_user_pool_arn = module.auth.cognito_user_pool_arn
   cognito_user_pool_id  = module.auth.cognito_user_pool_id
+  enabled_apis          = var.enabled_apis
 
   depends_on = [module.auth]
 }

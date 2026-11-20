@@ -31,3 +31,20 @@ variable "cognito_user_groups" {
   type = map
   default = {}
 }
+
+variable "enabled_apis" {
+  type        = set(string)
+  nullable    = false
+  description = "APIs to deploy. Removing one destroys its lambda, routes, and role (data in DynamoDB/S3 is not managed here and is kept)."
+  default = [
+    "budget",
+    "chess",
+    "compare_acnh",
+    "draw_jasper",
+    "event",
+    "linker",
+    "mame_highscore",
+    "salt_level",
+    "splitomatic",
+  ]
+}

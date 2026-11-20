@@ -15,6 +15,7 @@ resource "aws_api_gateway_rest_api" "rest_api" {
 }
 
 module "salt_level_api" {
+  count      = contains(var.enabled_apis, "salt_level") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/salt_level_api.zip"
   api_name   = "salt_level-api"
@@ -32,13 +33,15 @@ module "salt_level_api" {
 }
 
 module "salt_level_api_iam_role_policy" {
+  count      = contains(var.enabled_apis, "salt_level") ? 1 : 0
   source     = "../roles/salt_level"
-  role       = module.salt_level_api.api_role_id
+  role       = module.salt_level_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "salt_level-api"
 }
 
 module "draw_jasper_api" {
+  count      = contains(var.enabled_apis, "draw_jasper") ? 1 : 0
   source         = "../serverless_api"
   zip_file       = "../../api/packages/draw_jasper_api.zip"
   api_name       = "draw_jasper-api"
@@ -59,13 +62,15 @@ module "draw_jasper_api" {
 }
 
 module "draw_jasper_iam_role_policy" {
+  count      = contains(var.enabled_apis, "draw_jasper") ? 1 : 0
   source     = "../roles/draw_jasper"
-  role       = module.draw_jasper_api.api_role_id
+  role       = module.draw_jasper_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "draw_jasper-api"
 }
 
 module "compare_acnh_api" {
+  count      = contains(var.enabled_apis, "compare_acnh") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/compare_acnh_api.zip"
   api_name   = "compare_acnh-api"
@@ -85,13 +90,15 @@ module "compare_acnh_api" {
 }
 
 module "compare_acnh_iam_role_policy" {
+  count      = contains(var.enabled_apis, "compare_acnh") ? 1 : 0
   source     = "../roles/compare_acnh"
-  role       = module.compare_acnh_api.api_role_id
+  role       = module.compare_acnh_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "compare_acnh-api"
 }
 
 module "event_api" {
+  count      = contains(var.enabled_apis, "event") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/event_api.zip"
   api_name   = "event-api"
@@ -111,13 +118,15 @@ module "event_api" {
 }
 
 module "event_iam_role_policy" {
+  count      = contains(var.enabled_apis, "event") ? 1 : 0
   source     = "../roles/event"
-  role       = module.event_api.api_role_id
+  role       = module.event_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "event-api"
 }
 
 module "mame_highscore_api" {
+  count      = contains(var.enabled_apis, "mame_highscore") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/mame_highscore_api.zip"
   api_name   = "mame_highscore-api"
@@ -135,13 +144,15 @@ module "mame_highscore_api" {
 }
 
 module "mame_highscore_iam_role_policy" {
+  count      = contains(var.enabled_apis, "mame_highscore") ? 1 : 0
   source     = "../roles/mame_highscore"
-  role       = module.mame_highscore_api.api_role_id
+  role       = module.mame_highscore_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "mame_highscore-api"
 }
 
 module "chess_api" {
+  count      = contains(var.enabled_apis, "chess") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/chess_api.zip"
   api_name   = "chess-api"
@@ -161,13 +172,15 @@ module "chess_api" {
 }
 
 module "chess_iam_role_policy" {
+  count      = contains(var.enabled_apis, "chess") ? 1 : 0
   source     = "../roles/chess"
-  role       = module.chess_api.api_role_id
+  role       = module.chess_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "chess-api"
 }
 
 module "linker_api" {
+  count      = contains(var.enabled_apis, "linker") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/linker_api.zip"
   api_name   = "linker-api"
@@ -190,13 +203,15 @@ module "linker_api" {
 }
 
 module "linker_iam_role_policy" {
+  count      = contains(var.enabled_apis, "linker") ? 1 : 0
   source     = "../roles/linker"
-  role       = module.linker_api.api_role_id
+  role       = module.linker_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "linker-api"
 }
 
 module "budget_api" {
+  count      = contains(var.enabled_apis, "budget") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/budget_api.zip"
   api_name   = "budget-api"
@@ -218,13 +233,15 @@ module "budget_api" {
 }
 
 module "budget_iam_role_policy" {
+  count      = contains(var.enabled_apis, "budget") ? 1 : 0
   source     = "../roles/budget"
-  role       = module.budget_api.api_role_id
+  role       = module.budget_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "budget-api"
 }
 
 module "splitomatic_api" {
+  count      = contains(var.enabled_apis, "splitomatic") ? 1 : 0
   source     = "../serverless_api"
   zip_file   = "../../api/packages/splitomatic_api.zip"
   api_name   = "splitomatic-api"
@@ -233,7 +250,6 @@ module "splitomatic_api" {
   hostname   = var.hostname
   lambda_timeout          = 30
   memory_size             = 512
-  provisioned_concurrency = 1
 
   cognito_user_pool_arn = var.cognito_user_pool_arn
   cognito_user_pool_id  = var.cognito_user_pool_id
@@ -247,8 +263,9 @@ module "splitomatic_api" {
 }
 
 module "splitomatic_iam_role_policy" {
+  count      = contains(var.enabled_apis, "splitomatic") ? 1 : 0
   source     = "../roles/splitomatic"
-  role       = module.splitomatic_api.api_role_id
+  role       = module.splitomatic_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "splitomatic-api"
 }
@@ -258,15 +275,15 @@ resource "aws_api_gateway_deployment" "api_gateway_deployment" {
 
   triggers = {
     redeployment = sha1(jsonencode({
-      salt_level_api     = module.salt_level_api.api_resource_module_ids
-      draw_jasper_api    = module.draw_jasper_api.api_resource_module_ids
-      compare_acnh_api   = module.compare_acnh_api.api_resource_module_ids
-      event_api          = module.event_api.api_resource_module_ids
-      mame_highscore_api = module.mame_highscore_api.api_resource_module_ids
-      chess_api          = module.chess_api.api_resource_module_ids
-      linker_api         = module.linker_api.api_resource_module_ids
-      budget_api         = module.budget_api.api_resource_module_ids
-      splitomatic_api         = module.splitomatic_api.api_resource_module_ids
+      salt_level_api     = try(module.salt_level_api[0].api_resource_module_ids, null)
+      draw_jasper_api    = try(module.draw_jasper_api[0].api_resource_module_ids, null)
+      compare_acnh_api   = try(module.compare_acnh_api[0].api_resource_module_ids, null)
+      event_api          = try(module.event_api[0].api_resource_module_ids, null)
+      mame_highscore_api = try(module.mame_highscore_api[0].api_resource_module_ids, null)
+      chess_api          = try(module.chess_api[0].api_resource_module_ids, null)
+      linker_api         = try(module.linker_api[0].api_resource_module_ids, null)
+      budget_api         = try(module.budget_api[0].api_resource_module_ids, null)
+      splitomatic_api    = try(module.splitomatic_api[0].api_resource_module_ids, null)
     }))
   }
 
@@ -275,32 +292,15 @@ resource "aws_api_gateway_deployment" "api_gateway_deployment" {
   }
 
   depends_on = [
-    module.salt_level_api.aws_api_gateway_method,
-    module.salt_level_api.aws_api_gateway_integration,
-
-    module.draw_jasper_api.aws_api_gateway_method,
-    module.draw_jasper_api.aws_api_gateway_integration,
-
-    module.compare_acnh_api.aws_api_gateway_method,
-    module.compare_acnh_api.aws_api_gateway_integration,
-
-    module.event_api.aws_api_gateway_method,
-    module.event_api.aws_api_gateway_integration,
-
-    module.mame_highscore_api.aws_api_gateway_method,
-    module.mame_highscore_api.aws_api_gateway_integration,
-
-    module.chess_api.aws_api_gateway_method,
-    module.chess_api.aws_api_gateway_integration,
-
-    module.linker_api.aws_api_gateway_method,
-    module.linker_api.aws_api_gateway_integration,
-
-    module.budget_api.aws_api_gateway_method,
-    module.budget_api.aws_api_gateway_integration,
-
-    module.splitomatic_api.aws_api_gateway_method,
-    module.splitomatic_api.aws_api_gateway_integration,
+    module.salt_level_api,
+    module.draw_jasper_api,
+    module.compare_acnh_api,
+    module.event_api,
+    module.mame_highscore_api,
+    module.chess_api,
+    module.linker_api,
+    module.budget_api,
+    module.splitomatic_api,
   ]
 }
 
@@ -361,13 +361,15 @@ resource "aws_apigatewayv2_api" "websocket_api" {
 }
 
 module "chess_api_ws_iam_role_policy" {
+  count      = contains(var.enabled_apis, "chess") ? 1 : 0
   source     = "../roles/chess"
-  role       = module.chess_api.api_role_id
+  role       = module.chess_api[0].api_role_id
   deploy_env = var.deploy_env
   api_name   = "chess-ws-api"
 }
 
 module "chess_api_ws" {
+  count      = contains(var.enabled_apis, "chess") ? 1 : 0
   source = "../websocket_api"
   zip_file = "../../api/packages/ws_api.zip"
   api_name = "chess-api-ws"
@@ -411,4 +413,107 @@ output "budget_file_job_lambda_arn" {
 
 output "budget_file_job_prefix" {
   value = module.budget_file_job.prefix
+}
+
+/*********************************/
+/*  count migration (enabled_apis) */
+/*********************************/
+moved {
+  from = module.salt_level_api
+  to   = module.salt_level_api[0]
+}
+
+moved {
+  from = module.salt_level_api_iam_role_policy
+  to   = module.salt_level_api_iam_role_policy[0]
+}
+
+moved {
+  from = module.draw_jasper_api
+  to   = module.draw_jasper_api[0]
+}
+
+moved {
+  from = module.draw_jasper_iam_role_policy
+  to   = module.draw_jasper_iam_role_policy[0]
+}
+
+moved {
+  from = module.compare_acnh_api
+  to   = module.compare_acnh_api[0]
+}
+
+moved {
+  from = module.compare_acnh_iam_role_policy
+  to   = module.compare_acnh_iam_role_policy[0]
+}
+
+moved {
+  from = module.event_api
+  to   = module.event_api[0]
+}
+
+moved {
+  from = module.event_iam_role_policy
+  to   = module.event_iam_role_policy[0]
+}
+
+moved {
+  from = module.mame_highscore_api
+  to   = module.mame_highscore_api[0]
+}
+
+moved {
+  from = module.mame_highscore_iam_role_policy
+  to   = module.mame_highscore_iam_role_policy[0]
+}
+
+moved {
+  from = module.chess_api
+  to   = module.chess_api[0]
+}
+
+moved {
+  from = module.chess_iam_role_policy
+  to   = module.chess_iam_role_policy[0]
+}
+
+moved {
+  from = module.linker_api
+  to   = module.linker_api[0]
+}
+
+moved {
+  from = module.linker_iam_role_policy
+  to   = module.linker_iam_role_policy[0]
+}
+
+moved {
+  from = module.budget_api
+  to   = module.budget_api[0]
+}
+
+moved {
+  from = module.budget_iam_role_policy
+  to   = module.budget_iam_role_policy[0]
+}
+
+moved {
+  from = module.splitomatic_api
+  to   = module.splitomatic_api[0]
+}
+
+moved {
+  from = module.splitomatic_iam_role_policy
+  to   = module.splitomatic_iam_role_policy[0]
+}
+
+moved {
+  from = module.chess_api_ws_iam_role_policy
+  to   = module.chess_api_ws_iam_role_policy[0]
+}
+
+moved {
+  from = module.chess_api_ws
+  to   = module.chess_api_ws[0]
 }

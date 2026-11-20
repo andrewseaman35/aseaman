@@ -42,7 +42,7 @@ resource "aws_iam_instance_profile" "api_instance_profile" {
 locals {
   lambda_function_package_md5 = filemd5("${var.zip_file}")
   cognito_user_groups         = var.cognito_user_groups
-  invoke_arn                  = var.provisioned_concurrency > 0 ? aws_lambda_alias.warm[0].invoke_arn : aws_lambda_function.api_lambda_function.invoke_arn
+  invoke_arn                  = aws_lambda_alias.warm.invoke_arn
 }
 resource "aws_s3_bucket_object" "lambda_function_package" {
   bucket = "aseaman-lambda-functions"
@@ -87,7 +87,6 @@ resource "aws_lambda_function" "api_lambda_function" {
 }
 
 resource "aws_lambda_alias" "warm" {
-  count            = var.provisioned_concurrency > 0 ? 1 : 0
   name             = "warm"
   function_name    = aws_lambda_function.api_lambda_function.arn
   function_version = aws_lambda_function.api_lambda_function.version
@@ -96,7 +95,7 @@ resource "aws_lambda_alias" "warm" {
 resource "aws_lambda_provisioned_concurrency_config" "warm" {
   count                             = var.provisioned_concurrency > 0 ? 1 : 0
   function_name                     = aws_lambda_function.api_lambda_function.function_name
-  qualifier                         = aws_lambda_alias.warm[0].name
+  qualifier                         = aws_lambda_alias.warm.name
   provisioned_concurrent_executions = var.provisioned_concurrency
 }
 
@@ -277,10 +276,10 @@ resource "aws_lambda_permission" "api_invoke_function" {
 }
 
 resource "aws_lambda_permission" "api_invoke_function_alias" {
-  count         = var.provisioned_concurrency > 0 ? 1 : 0
   statement_id  = "AllowExecutionFromAPIGatewayWarm"
   action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_alias.warm[0].arn
+  function_name = aws_lambda_function.api_lambda_function.arn
+  qualifier     = aws_lambda_alias.warm.name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "arn:aws:execute-api:${local.aws_region}:${local.aws_account_id}:${var.rest_api_id}/*"
 }
@@ -316,6 +315,16 @@ output "api_resource_module_ids" {
     module.put_proxy_method.integration_id,
     module.delete_proxy_method.integration_id,
     module.options_proxy_method.integration_id,
-    local.invoke_arn,
+    aws_lambda_function.api_lambda_function.version,
   ]
+}
+
+moved {
+  from = aws_lambda_alias.warm[0]
+  to   = aws_lambda_alias.warm
+}
+
+moved {
+  from = aws_lambda_permission.api_invoke_function_alias[0]
+  to   = aws_lambda_permission.api_invoke_function_alias
 }
