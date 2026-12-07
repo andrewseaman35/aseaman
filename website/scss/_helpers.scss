@@ -26,3 +26,11 @@
         display: none !important;
     }
 }
+
+.offline-notice {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid $gray;
+    background-color: $light-gray;
+    text-align: center;
+}

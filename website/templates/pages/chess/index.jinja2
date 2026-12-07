@@ -15,6 +15,9 @@
             and sends it over to the other person, who uses it to load the game on their end.
             The player that creates the game plays as white.
         </p>
+        {% if 'chess' in OFFLINE_APPS %}
+            {{ macros.offline_notice('The chess game') }}
+        {% else %}
         <div id="chess-container">
             <div id="game-start-modal" class="modal">
                 <div class="board-setup-container">
@@ -206,13 +209,14 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'chess' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initChess('chess-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

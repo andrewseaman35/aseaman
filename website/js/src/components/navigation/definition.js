@@ -3,8 +3,9 @@ const NAVIGATION_DEFINITION = [
         id: 'nav-web-things',
         label: 'Web Things',
         nestedItems: [
-            {id: 'chess', label: 'Chess', destination: '/chess/index'},
-            {id: 'villager-showdown', label: 'ACNH Showdown', destination: '/acnh/compare'},
+            // Offline: their APIs are turned off (see OFFLINE_APPS in scripts/compile_html.py)
+            // {id: 'chess', label: 'Chess', destination: '/chess/index'},
+            // {id: 'villager-showdown', label: 'ACNH Showdown', destination: '/acnh/compare'},
             {id: 'jasper', label: 'My Cat', destination: '/jasper/index'},
             {id: 'chip8', label: 'CHIP-8', destination: '/chip8'},
             {id: 'about', label: 'About', destination: '/about/index'},

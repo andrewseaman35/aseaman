@@ -8,14 +8,18 @@
 
 {% block content %}
     <div class="inner">
+        {% if 'linker' in OFFLINE_APPS %}
+            {{ macros.offline_notice('This link') }}
+        {% else %}
         {{ macros.animated_ellipsis('Redirecting') }}
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'linker' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.linker.link();
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

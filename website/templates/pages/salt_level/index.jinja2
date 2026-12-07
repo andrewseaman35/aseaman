@@ -42,20 +42,26 @@
             </ul>
         </div>
 
+        {% if 'salt_level' in OFFLINE_APPS %}
+            {{ macros.offline_notice('The salt level chart') }}
+        {% else %}
         <p>
             The visualization here is a work in progress. It's rendered with HTML Canvas and
             you can check out the source {{ macros.external_link("https://github.com/andrewseaman35/aseaman/blob/master/website/js/src/components/salt_level/visualizations/LineChart.js", "here") }}. Currently, it's
             relatively functional and easy to use and customize. I have a bunch of ideas for improvements which
             I'll be adding over time.
         </p>
+        {% endif %}
     </div>
+    {% if 'salt_level' not in OFFLINE_APPS %}
     <div id="salt-level-container"></div>
+    {% endif %}
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'salt_level' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initSaltLevel('salt-level-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

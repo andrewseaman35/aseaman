@@ -4,14 +4,18 @@
 {% block body_class %}budget{% endblock %}
 
 {% block content %}
+    {% if 'budget' in OFFLINE_APPS %}
+    <div class="inner">{{ macros.offline_notice('Budget') }}</div>
+    {% else %}
     <div id="file-uploader"></div>
     <div id="entries"></div>
+    {% endif %}
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'budget' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initBudgetPage('file-uploader');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

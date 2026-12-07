@@ -18,6 +18,21 @@ CONFIG_FILENAME = "config.json"
 # list of `relative_html_filepath`s that we should also render a .html for
 RENDER_HTML_EXTENSION = {"index"}
 
+# Apps whose backend API is turned off (names match `enabled_apis` in
+# backend/deployments/<env>/variables.tf). Their pages render
+# macros.offline_notice() instead of the interactive widget, and skip the JS
+# init. To bring one back, enable its API and remove it from this set.
+OFFLINE_APPS = {
+    "budget",
+    "chess",
+    "compare_acnh",
+    "draw_jasper",
+    "event",
+    "linker",
+    "salt_level",
+    "splitomatic",
+}
+
 OMITTED_TEMPLATES = {
     # (relative_file_dir, file_path)
 }
@@ -90,6 +105,7 @@ class CompileHTML(BaseScript):
 
     def _get_context(self):
         config = self._load_config()
+        config["OFFLINE_APPS"] = OFFLINE_APPS
         return config
 
     def render_all(self):

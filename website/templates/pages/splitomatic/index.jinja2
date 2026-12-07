@@ -4,13 +4,17 @@
 {% block body_class %}splitomatic{% endblock %}
 
 {% block content %}
+    {% if 'splitomatic' in OFFLINE_APPS %}
+    <div class="inner">{{ macros.offline_notice('Splitomatic') }}</div>
+    {% else %}
     <div id="splitomatic-page-container"></div>
+    {% endif %}
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'splitomatic' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initSplitomatic('splitomatic-page-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

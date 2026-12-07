@@ -56,3 +56,9 @@
         {{ text }}<span class="dot1">.</span><span class="dot2">.</span><span class="dot3">.</span>
     </div>
 {%- endmacro %}
+
+{% macro offline_notice(what="This") -%}
+    <div class="offline-notice">
+        <strong>{{ what }} is offline.</strong> The backend it runs on has been turned off for now.
+    </div>
+{%- endmacro %}

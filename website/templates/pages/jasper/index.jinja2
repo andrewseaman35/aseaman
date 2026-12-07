@@ -17,19 +17,23 @@
         </p>
         <p>
             Anyways, if you're interested about how this works, you can check out my page
-            on {{ macros.link_to("jasper/comparing", "comparing my cat to shapes") }}. Otherwise, go ahead and try it out. <strong>Draw a shape below!</strong>
+            on {{ macros.link_to("jasper/comparing", "comparing my cat to shapes") }}.{% if 'draw_jasper' not in OFFLINE_APPS %} Otherwise, go ahead and try it out. <strong>Draw a shape below!</strong>{% endif %}
         </p>
+        {% if 'draw_jasper' in OFFLINE_APPS %}
+            {{ macros.offline_notice('The drawing comparison') }}
+        {% else %}
         <div class="mobile-notification">
             Sorry! This doesn't work on mobile!
         </div>
         <div id="draw-container"></div>
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'draw_jasper' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initDrawJasper('draw-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

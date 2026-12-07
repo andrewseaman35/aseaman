@@ -5,13 +5,17 @@
 {% block body_class %}acnh{% endblock %}
 
 {% block content %}
+    {% if 'compare_acnh' in OFFLINE_APPS %}
+        <div class="inner">{{ macros.offline_notice('Villager Showdown') }}</div>
+    {% else %}
     <div id="acnh-villager-container" class="inner"></div>
+    {% endif %}
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'compare_acnh' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initVillagerResults('acnh-villager-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

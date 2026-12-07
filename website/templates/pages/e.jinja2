@@ -8,11 +8,15 @@
 
 {% block content %}
     <div class="inner">
+        {% if 'event' in OFFLINE_APPS %}
+            {{ macros.offline_notice('This link') }}
+        {% else %}
         {{ macros.animated_ellipsis('Tracking event') }}
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'event' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.event.track({
@@ -20,4 +24,4 @@
             });
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}

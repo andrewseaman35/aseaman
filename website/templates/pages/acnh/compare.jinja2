@@ -20,14 +20,18 @@
         <p>
             <strong>Pro tip:</strong> Use your left and right arrow keys!
         </p>
+        {% if 'compare_acnh' in OFFLINE_APPS %}
+            {{ macros.offline_notice('Villager Showdown') }}
+        {% else %}
         <div id="compare-acnh-container"></div>
+        {% endif %}
     </div>
 {% endblock %}
 
-{% block include_js %}
+{% block include_js %}{% if 'compare_acnh' not in OFFLINE_APPS %}
     <script>
         window.aseaman.ready(function(exports) {
             exports.initCompareACNH('compare-acnh-container');
         });
     </script>
-{% endblock %}
+{% endif %}{% endblock %}
