@@ -28,20 +28,20 @@
 #   name = "/aseaman/live/lambda/splitomatic_job_prefix"
 # }
 
-data "aws_ssm_parameter" "stage_splitomatic_job_lambda_arn" {
-  name = "/aseaman/stage/lambda/splitomatic_job_lambda_arn"
-}
+# data "aws_ssm_parameter" "stage_splitomatic_job_lambda_arn" {
+#   name = "/aseaman/stage/lambda/splitomatic_job_lambda_arn"
+# }
 
-data "aws_ssm_parameter" "stage_splitomatic_job_prefix" {
-  name = "/aseaman/stage/lambda/splitomatic_job_prefix"
-}
-data "aws_ssm_parameter" "local_splitomatic_job_lambda_arn" {
-  name = "/aseaman/local/lambda/splitomatic_job_lambda_arn"
-}
+# data "aws_ssm_parameter" "stage_splitomatic_job_prefix" {
+#   name = "/aseaman/stage/lambda/splitomatic_job_prefix"
+# }
+# data "aws_ssm_parameter" "local_splitomatic_job_lambda_arn" {
+#   name = "/aseaman/local/lambda/splitomatic_job_lambda_arn"
+# }
 
-data "aws_ssm_parameter" "local_splitomatic_job_prefix" {
-  name = "/aseaman/local/lambda/splitomatic_job_prefix"
-}
+# data "aws_ssm_parameter" "local_splitomatic_job_prefix" {
+#   name = "/aseaman/local/lambda/splitomatic_job_prefix"
+# }
 
 resource "aws_s3_bucket_notification" "aseaman_protected_notification" {
   bucket = "aseaman-protected"
@@ -70,15 +70,15 @@ resource "aws_s3_bucket_notification" "aseaman_protected_notification" {
   #   events              = ["s3:ObjectCreated:*"]
   # }
 
-  lambda_function {
-    lambda_function_arn = data.aws_ssm_parameter.stage_splitomatic_job_lambda_arn.value
-    filter_prefix       = data.aws_ssm_parameter.stage_splitomatic_job_prefix.value
-    events              = ["s3:ObjectCreated:*"]
-  }
+  # lambda_function {
+  #   lambda_function_arn = data.aws_ssm_parameter.stage_splitomatic_job_lambda_arn.value
+  #   filter_prefix       = data.aws_ssm_parameter.stage_splitomatic_job_prefix.value
+  #   events              = ["s3:ObjectCreated:*"]
+  # }
 
-  lambda_function {
-    lambda_function_arn = data.aws_ssm_parameter.local_splitomatic_job_lambda_arn.value
-    filter_prefix       = data.aws_ssm_parameter.local_splitomatic_job_prefix.value
-    events              = ["s3:ObjectCreated:*"]
-  }
+  # lambda_function {
+  #   lambda_function_arn = data.aws_ssm_parameter.local_splitomatic_job_lambda_arn.value
+  #   filter_prefix       = data.aws_ssm_parameter.local_splitomatic_job_prefix.value
+  #   events              = ["s3:ObjectCreated:*"]
+  # }
 }
