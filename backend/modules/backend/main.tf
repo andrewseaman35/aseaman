@@ -134,6 +134,10 @@ module "mame_highscore_api" {
   deploy_env = var.deploy_env
   hostname   = var.hostname
 
+  # Cold starts took 2-4 s at the 128 MB default and sometimes hit the 5 s timeout.
+  lambda_timeout = 15
+  memory_size    = 512
+
   cognito_user_pool_arn = var.cognito_user_pool_arn
   cognito_user_pool_id  = var.cognito_user_pool_id
 

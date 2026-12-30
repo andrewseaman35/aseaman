@@ -53,7 +53,23 @@ deploy_lambda: assert_deploy_vars
 		--zip-file fileb://backend/api/packages/$(API)_api.zip \
 		--profile aseaman \
 		--region us-east-1 > /dev/null
-	@echo "Deployed $(API)-api-$(DEPLOY_ENV)"
+	aws lambda wait function-updated \
+		--function-name $(API)-api-$(DEPLOY_ENV) \
+		--profile aseaman \
+		--region us-east-1
+	# API Gateway invokes the "warm" alias, not $$LATEST: publish a version and point the alias at it.
+	@VERSION=$$(aws lambda publish-version \
+		--function-name $(API)-api-$(DEPLOY_ENV) \
+		--profile aseaman \
+		--region us-east-1 \
+		--query Version --output text) && \
+	aws lambda update-alias \
+		--function-name $(API)-api-$(DEPLOY_ENV) \
+		--name warm \
+		--function-version $$VERSION \
+		--profile aseaman \
+		--region us-east-1 > /dev/null && \
+	echo "Deployed $(API)-api-$(DEPLOY_ENV) version $$VERSION (warm alias)"
 
 deploy_job: assert_deploy_vars
 	@if [ "$(JOB)" = "" ]; then echo "JOB not set. Usage: DEPLOY_ENV=<env> JOB=<job_name> make deploy_job"; exit 2; fi
