@@ -73,6 +73,68 @@ def lwings_user(data, indexes):
     return default_chr(data, indexes).replace("$", "").strip(".")
 
 
+def nibble_bcd(data, indexes):
+    # Williams CMOS stores one 4-bit value per byte (high nibble is always F):
+    # each index holds one decimal digit in its low nibble.
+    return int("".join(str(data[i] & 0x0F) for i in indexes))
+
+
+def williams_user(data, indexes):
+    # Williams CMOS text: each character is two nibble-bytes (high then low).
+    # Font: 0x00-0x09 digits, 0x0A space, 0x0B-0x24 A-Z. Worked out from Joust's
+    # defaults, e.g. "JRN" (John Newcomer).
+    def char(val):
+        if val <= 9:
+            return str(val)
+        if 0x0B <= val <= 0x24:
+            return chr(ord("A") + val - 0x0B)
+        return " "
+
+    nibbles = [data[i] & 0x0F for i in indexes]
+    vals = [nibbles[k] * 16 + nibbles[k + 1] for k in range(0, len(nibbles), 2)]
+    return "".join(char(v) for v in vals).strip()
+
+
+def digit_bytes(data, indexes):
+    # One decimal digit (0-9) per byte, most significant first.
+    return int("".join(str(data[i]) for i in indexes))
+
+
+def btime_user(data, indexes):
+    # BurgerTime font: 0x00-0x09 digits, 0x0B-0x24 A-Z (same layout as the
+    # Williams font), 0xCD ".". Worked out from the defaults "KEN" and "GON".
+    def char(val):
+        if val <= 9:
+            return str(val)
+        if 0x0B <= val <= 0x24:
+            return chr(ord("A") + val - 0x0B)
+        if val == 0xCD:
+            return "."
+        return " "
+
+    return "".join(char(data[i]) for i in indexes).strip()
+
+
+def ket_user(data, indexes):
+    # Ketsui stores each initial as a 32-bit letter index times 4 (A=0x00,
+    # B=0x04, ...); `indexes` point at the low byte of each word. Worked out
+    # from an entered "ACS" = 0x00, 0x08, 0x48.
+    def char(val):
+        letter = val // 4
+        return chr(ord("A") + letter) if val % 4 == 0 and letter < 26 else "?"
+
+    return "".join(char(data[i]) for i in indexes)
+
+
+def bublbob2_user(data, indexes):
+    # Bubble Symphony font: A-Z = 0x02-0x1B. Worked out from an entered "ACS"
+    # = 02 04 14.
+    def char(val):
+        return chr(ord("A") + val - 0x02) if 0x02 <= val <= 0x1B else " "
+
+    return "".join(char(data[i]) for i in indexes).strip()
+
+
 PARSERS_BY_ID = {
     "default_chr": default_chr,
     "default_int": default_int,
@@ -84,4 +146,10 @@ PARSERS_BY_ID = {
     "alnum_tile_user": alnum_tile_user,
     "digdug_user": digdug_user,
     "lwings_user": lwings_user,
+    "nibble_bcd": nibble_bcd,
+    "williams_user": williams_user,
+    "digit_bytes": digit_bytes,
+    "btime_user": btime_user,
+    "ket_user": ket_user,
+    "bublbob2_user": bublbob2_user,
 }

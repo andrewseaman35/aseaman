@@ -12,6 +12,20 @@
             "user_parser_id": "default_chr",
             "score_parser_id": "hex_to_int"
         },
+        "blktiger": {
+            "user_parser_id": "trimmed_chr",
+            "score_parser_id": "digit_bytes",
+            "post_processor_id": "multiply_ten"
+        },
+        "btime": {
+            "user_parser_id": "btime_user",
+            "score_parser_id": "hex_to_int"
+        },
+        "bublbob2": {
+            "user_parser_id": "bublbob2_user",
+            "score_parser_id": "binary_int",
+            "post_processor_id": "multiply_ten"
+        },
         "bublbobl": {
             "user_parser_id": "default_chr",
             "score_parser_id": "hex_to_int",
@@ -25,6 +39,11 @@
         "digdug": {
             "user_parser_id": "digdug_user",
             "score_parser_id": "hex_to_int"
+        },
+        "digdug2": {
+            "user_parser_id": "trimmed_chr",
+            "score_parser_id": "digit_bytes",
+            "post_processor_id": "multiply_ten"
         },
         "dkong3": {
             "user_parser_id": "default_chr",
@@ -42,8 +61,19 @@
         "galaxian": {
             "score_parser_id": "hex_to_int"
         },
+        "gyruss": {
+            "score_parser_id": "hex_to_int"
+        },
         "invaderl": {
             "score_parser_id": "hex_to_int"
+        },
+        "joust": {
+            "user_parser_id": "williams_user",
+            "score_parser_id": "nibble_bcd"
+        },
+        "ket": {
+            "user_parser_id": "ket_user",
+            "score_parser_id": "binary_int"
         },
         "lwings": {
             "user_parser_id": "lwings_user",
@@ -112,6 +142,28 @@
             { "user": [72, 73, 74], "score": [69, 70, 71] },
             { "user": [80, 81, 82], "score": [77, 78, 79] }
         ],
+        "blktiger": [
+            { "user": [8, 9, 10, 11, 12, 13, 14, 15], "score": [0, 1, 2, 3, 4, 5, 6, 7] },
+            { "user": [24, 25, 26, 27, 28, 29, 30, 31], "score": [16, 17, 18, 19, 20, 21, 22, 23] },
+            { "user": [40, 41, 42, 43, 44, 45, 46, 47], "score": [32, 33, 34, 35, 36, 37, 38, 39] },
+            { "user": [56, 57, 58, 59, 60, 61, 62, 63], "score": [48, 49, 50, 51, 52, 53, 54, 55] },
+            { "user": [72, 73, 74, 75, 76, 77, 78, 79], "score": [64, 65, 66, 67, 68, 69, 70, 71] }
+        ],
+        "btime": [
+            { "user": [21, 22, 23], "score": [5, 4, 3] },
+            { "user": [24, 25, 26], "score": [8, 7, 6] },
+            { "user": [27, 28, 29], "score": [11, 10, 9] },
+            { "user": [30, 31, 32], "score": [14, 13, 12] },
+            { "user": [33, 34, 35], "score": [17, 16, 15] }
+        ],
+        "bublbob2": [
+            { "user": [96, 97, 98], "score": [0, 1, 2, 3] },
+            { "user": [104, 105, 106], "score": [4, 5, 6, 7] },
+            { "user": [112, 113, 114], "score": [8, 9, 10, 11] },
+            { "user": [120, 121, 122], "score": [12, 13, 14, 15] },
+            { "user": [128, 129, 130], "score": [16, 17, 18, 19] },
+            { "user": [136, 137, 138], "score": [20, 21, 22, 23] }
+        ],
         "bublbobl": [
             { "user": [4, 5, 6], "score": [0, 1, 2] },
             { "user": [11, 12, 13], "score": [7, 8, 9] },
@@ -132,6 +184,13 @@
             { "user": [22, 23, 24], "score": [6, 7, 8] },
             { "user": [25, 26, 27], "score": [9, 10, 11] },
             { "user": [28, 29, 30], "score": [12, 13, 14] }
+        ],
+        "digdug2": [
+            { "user": [6, 7, 8, 9, 10, 11], "score": [0, 1, 2, 3, 4, 5] },
+            { "user": [22, 23, 24, 25, 26, 27], "score": [16, 17, 18, 19, 20, 21] },
+            { "user": [38, 39, 40, 41, 42, 43], "score": [32, 33, 34, 35, 36, 37] },
+            { "user": [54, 55, 56, 57, 58, 59], "score": [48, 49, 50, 51, 52, 53] },
+            { "user": [70, 71, 72, 73, 74, 75], "score": [64, 65, 66, 67, 68, 69] }
         ],
         "dkong3": [
             { "user": [15, 16, 17], "score": [7, 8, 9, 10, 11, 12] },
@@ -157,8 +216,30 @@
         "galaxian": [
             { "score": [2, 1, 0] }
         ],
+        "gyruss": [
+            { "score": [3, 2, 1] },
+            { "score": [11, 10, 9] },
+            { "score": [19, 18, 17] },
+            { "score": [27, 26, 25] },
+            { "score": [35, 34, 33] }
+        ],
         "invaderl": [
             { "score": [2, 1, 0] }
+        ],
+        "joust": [
+            { "user": [0, 1, 2, 3, 4, 5], "score": [6, 7, 8, 9, 10, 11, 12, 13] },
+            { "user": [14, 15, 16, 17, 18, 19], "score": [20, 21, 22, 23, 24, 25, 26, 27] },
+            { "user": [28, 29, 30, 31, 32, 33], "score": [34, 35, 36, 37, 38, 39, 40, 41] },
+            { "user": [42, 43, 44, 45, 46, 47], "score": [48, 49, 50, 51, 52, 53, 54, 55] },
+            { "user": [56, 57, 58, 59, 60, 61], "score": [62, 63, 64, 65, 66, 67, 68, 69] },
+            { "user": [70, 71, 72, 73, 74, 75], "score": [76, 77, 78, 79, 80, 81, 82, 83] }
+        ],
+        "ket": [
+            { "user": [7, 11, 15], "score": [0, 1, 2, 3] },
+            { "user": [33, 37, 41], "score": [26, 27, 28, 29] },
+            { "user": [59, 63, 67], "score": [52, 53, 54, 55] },
+            { "user": [85, 89, 93], "score": [78, 79, 80, 81] },
+            { "user": [111, 115, 119], "score": [104, 105, 106, 107] }
         ],
         "lwings": [
             { "user": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "score": [0, 1, 2] },
