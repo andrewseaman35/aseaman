@@ -135,6 +135,58 @@ def bublbob2_user(data, indexes):
     return "".join(char(data[i]) for i in indexes).strip()
 
 
+# Gyruss has no regular font layout: a letter can have several codes. This
+# table is hi2txt's (github.com/GreatStoneEx/hi2txt-xml, db/gyruss.xml), which
+# agrees with an entered "ACS" = 34 03 C1 and the default names K.O, N.A, M.I.
+GYRUSS_CHARS = {
+    0x03: "C",
+    0x0B: "Z",
+    0x0D: "X",
+    0x0F: "E",
+    0x25: "F",
+    0x29: "N",
+    0x34: "A",
+    0x39: "T",
+    0x3A: "M",
+    0x40: "J",
+    0x47: "N",
+    0x48: "I",
+    0x51: "K",
+    0x6A: "P",
+    0x6D: "R",
+    0x83: "",
+    0x87: "H",
+    0x88: "I",
+    0xA5: "M",
+    0xA7: "Y",
+    0xB0: "Y",
+    0xB1: "O",
+    0xB2: "O",
+    0xB4: "W",
+    0xBF: "R",
+    0xC1: "S",
+    0xC2: "G",
+    0xC3: "U",
+    0xC4: "D",
+    0xC6: "Q",
+    0xD3: ".",
+    0xD7: "K",
+    0xDC: "D",
+    0xE7: "B",
+    0xE8: "L",
+    0xEE: "A",
+    0xF1: "V",
+    0xF5: "U",
+    0xF8: ".",
+    0xFC: "T",
+    0xFF: "E",
+}
+
+
+def gyruss_user(data, indexes):
+    return "".join(GYRUSS_CHARS.get(data[i], "?") for i in indexes)
+
+
 PARSERS_BY_ID = {
     "default_chr": default_chr,
     "default_int": default_int,
@@ -152,4 +204,5 @@ PARSERS_BY_ID = {
     "btime_user": btime_user,
     "ket_user": ket_user,
     "bublbob2_user": bublbob2_user,
+    "gyruss_user": gyruss_user,
 }

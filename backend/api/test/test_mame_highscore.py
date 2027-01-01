@@ -35,11 +35,15 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(result, 111415)
 
     def test_galaga_score(self):
-        result = parsers.galaga_score(
-            [17, 18, 19, 20, 21],
-            [0, 3, 4],
-        )
-        self.assertEqual(result, 1415)
+        # One digit per byte, 0x24 = blank tile for leading zeros.
+        data = [0x24, 2, 0, 0, 0, 0, 0x24, 0x24, 5, 4, 3, 0]
+        self.assertEqual(parsers.galaga_score(data, range(0, 6)), 20000)
+        self.assertEqual(parsers.galaga_score(data, range(6, 12)), 5430)
+        self.assertEqual(parsers.galaga_score([0x24] * 6, range(6)), 0)
+
+    def test_gyruss_user(self):
+        self.assertEqual(parsers.gyruss_user([0x34, 0x03, 0xC1], [0, 1, 2]), "ACS")
+        self.assertEqual(parsers.gyruss_user([0xD7, 0xD3, 0xB1], [0, 1, 2]), "K.O")
 
     def test_galaga_user(self):
         result = parsers.galaga_user(
